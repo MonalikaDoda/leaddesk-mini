@@ -179,8 +179,3 @@ and fixing a real bug — the production build was silently pointing at
 `localhost:5000` because `VITE_API_URL` had no safe default, which meant the
 live admin login was failing with `ERR_CONNECTION_REFUSED` until I traced it
 through the browser console and corrected the fallback to a relative path.
-
-What I'd push back on if I did this again: I'd want to sanity-check the
-"single admin, no roles" assumption and the exact wording of "budget range"
-against a real client conversation rather than assuming — those were my
-calls, not something I verified against a stakeholder.
