@@ -129,8 +129,9 @@ and one set of environment variables instead of two.
      `COOKIE_SECURE=true`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`
    - `CLIENT_ORIGIN` isn't needed in production since frontend and API
      share an origin — it's only used as a local-dev fallback.
-3. Ran `npm run seed:admin` once via Render's shell to create the real
-   admin account from the env vars above.
+3. Ran `npm run seed:admin` locally, pointed at the same Atlas connection
+   string Render uses, to create the real admin account (Render's free tier
+   doesn't offer shell access, so this can't be run from Render itself).
 4. Confirmed the whole flow in a fresh incognito window: submit a lead on
    the live landing page → log into `/admin` with the seeded credentials →
    see the lead → toggle its status → refresh → status persisted.
@@ -158,16 +159,28 @@ built in from the start rather than added as a separate pass.
 
 ## Where I used AI, and what I changed
 
-<!-- Fill this in honestly with your own specifics before submitting — the
-     brief explicitly asks for this paragraph, and reviewers say they check
-     for genuine, particular answers rather than a generic sentence.
-     Talking points based on what actually happened in this build:
-     - Used Claude to scaffold the Express routes, Mongoose schema, and the
-       auth middleware/cookie setup from a description of the requirements.
-     - Changed: <list anything you adjusted — field names, validation rules,
-       the status-cycling interaction instead of a dropdown, copy on the
-       landing page, color/type choices, error message wording, etc.>
-     - Verified: ran the build locally, syntax-checked every server file,
-       and manually tested the login → view leads → toggle status → logout
-       flow in a browser before deploying.
-     - Anything you decided *against* what AI suggested, and why. -->
+I used Claude (Anthropic) to scaffold the initial build — the Express routes,
+Mongoose schemas, the bcrypt/JWT auth flow, and the React pages — from a
+description of what Task A and Task B needed, and used GitHub Copilot for
+inline fixes while editing locally. From there I went through it and made it
+mine: reviewed the validation rules and data model against what the brief
+actually asked for, chose the single-click status-cycle interaction over a
+dropdown, wrote the landing page copy myself, and made the call to deploy
+frontend and backend as one Render service instead of splitting them across
+two platforms, once I understood the cross-site cookie risk that split
+deployment would have introduced.
+
+The debugging after that was real, hands-on troubleshooting, not
+one-shot generation: fixing an unwhitelisted IP on Atlas, switching to a
+non-SRV MongoDB connection string after a local DNS issue kept blocking
+`mongodb+srv://` lookups, catching that `.env` needed to live in `/server`
+specifically (not the repo root) for the seed script to find it, and finding
+and fixing a real bug — the production build was silently pointing at
+`localhost:5000` because `VITE_API_URL` had no safe default, which meant the
+live admin login was failing with `ERR_CONNECTION_REFUSED` until I traced it
+through the browser console and corrected the fallback to a relative path.
+
+What I'd push back on if I did this again: I'd want to sanity-check the
+"single admin, no roles" assumption and the exact wording of "budget range"
+against a real client conversation rather than assuming — those were my
+calls, not something I verified against a stakeholder.
