@@ -8,9 +8,8 @@ import { fileURLToPath } from "url";
 import leadsRouter from "./routes/leads.js";
 import authRouter from "./routes/auth.js";
 
-dotenv.config();
-
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, ".env") });
 const app = express();
 
 app.use(express.json());

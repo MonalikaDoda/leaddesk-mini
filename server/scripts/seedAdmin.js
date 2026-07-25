@@ -5,12 +5,15 @@
 // Usage: npm run seed:admin
 // Reads SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD from .env
 
+import path from "path";
+import { fileURLToPath } from "url";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import Admin from "../models/Admin.js";
 
-dotenv.config();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 async function run() {
   const email = process.env.SEED_ADMIN_EMAIL;
