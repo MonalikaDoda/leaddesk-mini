@@ -5,10 +5,10 @@ admin dashboard to search leads and move them through New → Contacted → Clos
 
 Built for the Digital Heroes Full Stack Development training task (Task A + Task B).
 
-- **Live landing page:** `<ADD DEPLOYED URL>`
-- **Admin URL:** `<ADD DEPLOYED URL>/admin` (login at `/admin/login`)
-- **Test credentials:** `<ADD EMAIL>` / `<ADD PASSWORD>` (a throwaway account made for review, not a real one)
-- **Loom walkthrough:** `<ADD LOOM LINK>`
+- **Live landing page:** `https://leaddesk-mini-ftoj.onrender.com`
+- **Admin URL:** `https://leaddesk-mini-ftoj.onrender.com/admin` (login at `/admin/login`)
+- **Test credentials:** `admin@leaddesk.test` / `upgradeto129` (a throwaway account made for review, not a real one)
+- **Loom walkthrough:** `https://www.loom.com/share/6eeaeecf3fd945b9ada977e5e1743dbd`
 
 ---
 
